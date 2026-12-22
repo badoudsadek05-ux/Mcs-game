@@ -672,6 +672,29 @@ function loop(now){
 }
 document.addEventListener('visibilitychange',clearInput);
 buildMenu();menuUI();positions();cam.position.set(-15,5,0);setNight(false);labels();showBest();hud();requestAnimationFrame(loop);
+<script>
+  (function () {
+    const mcsAudio = new Audio('./Mcs%20sound.mp3');
+    mcsAudio.loop = true;
+    mcsAudio.volume = 0.45;
+    mcsAudio.preload = 'metadata';
+
+    window.startMcsAudio = function () {
+      mcsAudio.play().catch(function () {});
+    };
+
+    document.addEventListener('pointerdown', function onFirstTouch() {
+      window.startMcsAudio();
+      document.removeEventListener('pointerdown', onFirstTouch);
+    }, { once: true });
+
+    const muteBtn = document.getElementById('mute') || document.querySelector('[data-mute]');
+    if (muteBtn) {
+      muteBtn.addEventListener('click', function () {
+        mcsAudio.muted = !mcsAudio.muted;
+      });
+    }
+  })();
 </script>
 </body>
 </html>
